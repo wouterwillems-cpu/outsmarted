@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Outsmarted</title>
+<meta name="description" content="Neem contact op met Outsmarted voor een nascholing over AI, mediawijsheid of iPad, of voor ICT-advies op maat van je school.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="logo/outsmarted-icoon.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Outsmarted – home"><img src="logo/outsmarted-logo-wit.png" alt="Outsmarted"></a>
+    <button class="menu-toggle" aria-label="Menu openen" id="menuBtn">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#aanbod">Aanbod</a></li>
+        <li><a href="index.html#aanpak">Aanpak</a></li>
+        <li><a href="index.html#praktijk">Uit de praktijk</a></li>
+        <li><a href="index.html#over">Over Wouter</a></li>
+        <li><a href="contact.html" class="btn btn-lime active">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1>Laten we kennismaken</h1>
+    <p>Een nascholing voor je team, een traject rond AI-beleid of advies bij je Digiplan? Stuur een bericht en ik neem snel contact met je op.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap contact-grid">
+    <div>
+      <div class="contact-list">
+                <a class="c-item" href="mailto:wouter.willems1@telenet.be">
+          <span class="i">✉️</span>
+          <div><small>E-mail</small><strong>wouter.willems1@telenet.be</strong></div>
+        </a>
+        <div class="c-item">
+          <span class="i">📍</span>
+          <div><small>Adres &amp; werkgebied</small><strong>Kerkenbos 54, 2812 Muizen</strong><br><span style="color:var(--muted);font-size:.92rem">Nascholing in heel Vlaanderen, op locatie bij jullie school</span></div>
+        </div>
+        <a class="c-item li" href="https://www.linkedin.com/in/wouter-willems-05356017a/" target="_blank" rel="noopener">
+          <span class="i">in</span>
+          <div><small>LinkedIn</small><strong>Wouter Willems</strong></div>
+        </a>
+      </div>
+      <div class="legal">
+        <strong style="color:var(--navy)">Outsmarted</strong> · Wouter Willems<br>
+        Kerkenbos 54, 2812 Muizen
+      </div>
+    </div>
+
+    <form class="contact" id="contactForm">
+      <h3>Stuur een bericht</h3>
+      <div class="row">
+        <label>Naam<input name="naam" required autocomplete="name"></label>
+        <label>School of organisatie<input name="school" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+        <label>Telefoon (optioneel)<input type="tel" name="tel" autocomplete="tel"></label>
+      </div>
+      <label>Waarover gaat het?
+        <select name="onderwerp">
+          <option>Nascholing AI</option>
+          <option>Nascholing mediawijsheid</option>
+          <option>Nascholing iPad</option>
+          <option>ICT-advies of Digiplan</option>
+          <option>Iets anders</option>
+        </select>
+      </label>
+      <label>Je bericht<textarea name="bericht" rows="5" required placeholder="Vertel kort wat je zoekt: doelgroep, aantal deelnemers, timing..."></textarea></label>
+      <button class="btn btn-lime" type="submit" style="justify-self:start">Verstuur bericht →</button>
+      <p class="hint">Je bericht wordt geopend in je eigen mailprogramma. Je gegevens worden enkel gebruikt om je aanvraag te beantwoorden.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a href="index.html" class="logo" aria-label="Outsmarted – home"><img src="logo/outsmarted-logo-wit.png" alt="Outsmarted"></a>
+      <p style="margin-top:.6rem">Out of the box. Smart solutions. Education.</p>
+    </div>
+    <div class="links">
+      <a href="index.html#aanbod">Aanbod</a>
+      <a href="index.html#over">Over Wouter</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.linkedin.com/in/wouter-willems-05356017a/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p style="width:100%;border-top:1px solid #2e2a5c;padding-top:1.4rem;margin-top:.6rem">© <span id="yr">2026</span> Outsmarted · Wouter Willems</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('menu').classList.toggle('open'));
+</script>
+
+<script>
+  // Eenvoudig formulier zonder server: opent een e-mail met de ingevulde gegevens.
+  const MAIL_TO = 'wouter.willems1@telenet.be';
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = `Aanvraag via website: ${f.get('onderwerp')}`;
+    const body = `Naam: ${f.get('naam')}\nSchool/organisatie: ${f.get('school')}\nE-mail: ${f.get('email')}\nTelefoon: ${f.get('tel')}\n\n${f.get('bericht')}`;
+    window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
